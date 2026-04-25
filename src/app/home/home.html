@@ -1,0 +1,53 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+  <!-- Country -->
+  <select formControlName="country" (change)="onCountryChange()">
+    <option value="">აირჩიე ქვეყანა</option>
+    <option *ngFor="let c of countries" [value]="c.id">
+      {{c.name}}
+    </option>
+  </select>
+
+  <div *ngIf="form.get('country')?.touched && form.get('country')?.invalid">
+    ქვეყანა სავალდებულოა
+  </div>
+
+  <!-- City -->
+  <select formControlName="city">
+    <option value="">აირჩიე ქალაქი</option>
+    <option *ngFor="let c of filteredCities" [value]="c.id">
+      {{c.name}}
+    </option>
+  </select>
+
+  <div *ngIf="form.get('city')?.touched && form.get('city')?.invalid">
+    ქალაქი სავალდებულოა
+  </div>
+
+  <!-- Fullbody -->
+  <textarea formControlName="fullbody"></textarea>
+
+  <div *ngIf="form.get('fullbody')?.touched">
+    <div *ngIf="form.get('fullbody')?.errors?.['required']">
+      ტექსტი სავალდებულოა
+    </div>
+    <div *ngIf="form.get('fullbody')?.errors?.['minlength']">
+      მინიმუმ 5 სიმბოლო
+    </div>
+    <div *ngIf="form.get('fullbody')?.errors?.['maxlength']">
+      მაქსიმუმ 500 სიმბოლო
+    </div>
+  </div>
+
+  <button type="submit">დადასტურება</button>
+
+</form>
+
+<hr>
+
+<!-- Output -->
+<div *ngIf="submittedData">
+  <p>ქვეყანა: {{submittedData.countryName}} (ID: {{submittedData.country}})</p>
+  <p>ქალაქი: {{submittedData.cityName}} (ID: {{submittedData.city}})</p>
+  <p>ტექსტი: {{submittedData.fullbody}}</p>
+</div>
