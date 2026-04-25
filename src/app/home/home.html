@@ -1,6 +1,4 @@
 <form [formGroup]="form" (ngSubmit)="onSubmit()">
-
-  <!-- Country -->
   <select formControlName="country" (change)="onCountryChange()">
     <option value="">აირჩიე ქვეყანა</option>
     <option *ngFor="let c of countries" [value]="c.id">
@@ -12,7 +10,7 @@
     ქვეყანა სავალდებულოა
   </div>
 
-  <!-- City -->
+
   <select formControlName="city">
     <option value="">აირჩიე ქალაქი</option>
     <option *ngFor="let c of filteredCities" [value]="c.id">
@@ -24,7 +22,7 @@
     ქალაქი სავალდებულოა
   </div>
 
-  <!-- Fullbody -->
+  
   <textarea formControlName="fullbody"></textarea>
 
   <div *ngIf="form.get('fullbody')?.touched">
@@ -45,7 +43,7 @@
 
 <hr>
 
-<!-- Output -->
+
 <div *ngIf="submittedData">
   <p>ქვეყანა: {{submittedData.countryName}} (ID: {{submittedData.country}})</p>
   <p>ქალაქი: {{submittedData.cityName}} (ID: {{submittedData.city}})</p>
